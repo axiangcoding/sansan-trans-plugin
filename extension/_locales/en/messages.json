@@ -1,6 +1,6 @@
 {
   "extName": { "message": "Sansan Live Subtitles" },
-  "extDescription": { "message": "Real-time Chinese subtitles for English and Russian YouTube streams and videos, running entirely on your machine." },
+  "extDescription": { "message": "Real-time Chinese subtitles for English and Russian YouTube and Twitch streams and videos, running entirely on your machine." },
   "actionTitle": { "message": "Sansan Live Subtitles" },
   "cmdToggle": { "message": "Start or stop translation" },
 
@@ -12,7 +12,7 @@
 
   "brand": { "message": "Sansan Live Subtitles" },
   "stateIdle": { "message": "Not running" },
-  "stateIdleHint": { "message": "Open a YouTube stream or video, then press the button below." },
+  "stateIdleHint": { "message": "Open a YouTube or Twitch stream or video, then press the button below." },
   "stateConnecting": { "message": "Connecting to the local service…" },
   "stateReconnecting": { "message": "Connection lost, reconnecting…" },
   "stateListening": { "message": "Listening" },
@@ -37,7 +37,8 @@
   "serviceOffline": { "message": "not running" },
   "serviceError": { "message": "models failed to load" },
   "serviceHint": { "message": "The local service is not running. Start it with start.bat first." },
-  "errUnsupported": { "message": "This page is not a YouTube video page." },
+  "errUnsupported": { "message": "This page is not a YouTube or Twitch video page." },
+  "errNoVideo": { "message": "This page has no video playing." },
   "errSessionLost": { "message": "The translation session ended. Start it again." },
   "errServer": { "message": "The local service reported an error" },
   "errServerOffline": { "message": "The local service is not running. Start it with start.bat first." },
@@ -58,7 +59,7 @@
   "modeElement": { "message": "Video element (captureStream)" },
   "asrModel": { "message": "Speech model" },
   "asrServerDefault": { "message": "Use the server setting" },
-  "asrModelHint": { "message": "Larger models are more accurate but slower. A model is downloaded the first time it is used." },
+  "asrModelHint": { "message": "Larger models are more accurate but slower. A model is downloaded the first time it is used; pick base or tiny on a machine with little memory." },
   "optSubtitles": { "message": "Subtitles" },
   "bottomOffset": { "message": "Bottom offset" },
   "debug": { "message": "Write debug logs to the console" },

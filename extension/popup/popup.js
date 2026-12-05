@@ -65,9 +65,12 @@ function serviceSummary() {
   return [label, asr, mt].filter(Boolean).join(' · ');
 }
 
+const NEEDS_VIDEO = new Set(['unsupported_page', 'no_video']);
+
 function notice() {
   if (status.status === 'error') {
     if (status.error === 'unsupported_page') return t('errUnsupported');
+    if (status.error === 'no_video') return t('errNoVideo');
     if (status.error === 'session_lost') return t('errSessionLost');
     return `${t('stateError')}: ${status.error}`;
   }
@@ -122,7 +125,7 @@ function render() {
   const message = notice();
   $('notice').hidden = !message;
   $('noticeText').textContent = message;
-  $('openDev').hidden = status.status !== 'error' || status.error !== 'unsupported_page';
+  $('openDev').hidden = status.status !== 'error' || !NEEDS_VIDEO.has(status.error);
 
   $('service').dataset.state = server.state;
   $('serviceText').textContent = serviceSummary();

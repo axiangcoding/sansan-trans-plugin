@@ -1,6 +1,6 @@
 {
   "extName": { "message": "Sansan 直播字幕" },
-  "extDescription": { "message": "把 YouTube 直播和视频里的英语、俄语实时翻译成中文字幕，全部在本地完成。" },
+  "extDescription": { "message": "把 YouTube 和 Twitch 直播、视频里的英语、俄语实时翻译成中文字幕，全部在本地完成。" },
   "actionTitle": { "message": "Sansan 直播字幕" },
   "cmdToggle": { "message": "开始或停止翻译" },
 
@@ -12,7 +12,7 @@
 
   "brand": { "message": "Sansan 直播字幕" },
   "stateIdle": { "message": "未开始" },
-  "stateIdleHint": { "message": "打开 YouTube 直播或视频页，点击下方按钮开始。" },
+  "stateIdleHint": { "message": "打开 YouTube 或 Twitch 的直播或视频页，点击下方按钮开始。" },
   "stateConnecting": { "message": "正在连接本地服务…" },
   "stateReconnecting": { "message": "连接中断，正在重连…" },
   "stateListening": { "message": "正在监听" },
@@ -37,7 +37,8 @@
   "serviceOffline": { "message": "未运行" },
   "serviceError": { "message": "模型加载失败" },
   "serviceHint": { "message": "本地服务没有运行，请先运行 start.bat。" },
-  "errUnsupported": { "message": "当前页面不是 YouTube 视频页。" },
+  "errUnsupported": { "message": "当前页面不是 YouTube 或 Twitch 的视频页。" },
+  "errNoVideo": { "message": "当前页面没有正在播放的视频。" },
   "errSessionLost": { "message": "翻译会话已中断，请重新开始。" },
   "errServer": { "message": "本地服务出错" },
   "errServerOffline": { "message": "本地服务没有运行，请先运行 start.bat。" },
@@ -58,7 +59,7 @@
   "modeElement": { "message": "视频元素（captureStream）" },
   "asrModel": { "message": "识别模型" },
   "asrServerDefault": { "message": "跟随服务端设置" },
-  "asrModelHint": { "message": "更大的模型更准，也更慢。切换后首次使用需要下载。" },
+  "asrModelHint": { "message": "更大的模型更准，也更慢。切换后首次使用需要下载；内存紧张时选 base 或 tiny。" },
   "optSubtitles": { "message": "字幕" },
   "bottomOffset": { "message": "底部距离" },
   "debug": { "message": "在控制台输出调试日志" },

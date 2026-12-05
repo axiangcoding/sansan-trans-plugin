@@ -25,11 +25,12 @@
     "type": "module"
   },
   "permissions": ["tabCapture", "offscreen", "activeTab", "scripting", "storage"],
-  "host_permissions": ["*://*.youtube.com/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "host_permissions": ["*://*.youtube.com/*", "*://*.twitch.tv/*", "http://127.0.0.1/*", "http://localhost/*"],
   "content_scripts": [
     {
       "matches": [
         "*://*.youtube.com/*",
+        "*://*.twitch.tv/*",
         "http://127.0.0.1:18765/dev/*",
         "http://localhost:18765/dev/*"
       ],
@@ -41,7 +42,7 @@
   "web_accessible_resources": [
     {
       "resources": ["lib/*.js", "icons/*.png"],
-      "matches": ["*://*.youtube.com/*", "http://127.0.0.1/*", "http://localhost/*"]
+      "matches": ["*://*.youtube.com/*", "*://*.twitch.tv/*", "http://127.0.0.1/*", "http://localhost/*"]
     }
   ],
   "commands": {

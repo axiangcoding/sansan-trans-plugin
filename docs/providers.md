@@ -16,7 +16,7 @@ API key 只存在于服务端，不会进入浏览器。
 { "mt": { "provider": "ct2-llm", "model": "qwen3-4b-instruct-2507-ct2-int8", "device": "cuda" } }
 ```
 
-与语音识别共用 CTranslate2 运行时。显卡上加载失败时自动改用 NLLB。
+与语音识别共用 CTranslate2 运行时，两者同时在显卡上约需 7 GB 显存。空闲显存不足约 7.5 GB 时自动改用 NLLB，显卡上加载失败时也一样。
 
 翻译一句耗时低于 0.6 秒时，说话期间的草稿字幕也会被翻译；更慢的显卡上草稿只显示原文，句子说完再出译文。
 
@@ -25,6 +25,19 @@ API key 只存在于服务端，不会进入浏览器。
 ```json
 { "mt": { "provider": "nllb", "model": "nllb-200-distilled-600M" } }
 ```
+
+约 1 GB 内存，CPU 上实时可跑，译文比 LLM 生硬。
+
+## 手动指定
+
+自动选择不合适时可以固定下来。各项配置见 `server/config.example.json`，识别模型也可以在扩展的「更多设置」里选。
+
+| 想要的组合 | 配置 |
+|---|---|
+| 强制纯 CPU | `"asr": { "device": "cpu" }, "mt": { "provider": "nllb" }` |
+| 识别用显卡，翻译用 CPU | `"mt": { "provider": "nllb" }` |
+| 识别换小模型 | `"asr": { "model": "base" }`（或 `tiny`） |
+| 翻译走本机 Ollama 小模型 | `"mt": { "provider": "openai_compat", "base_url": "http://127.0.0.1:11434/v1", "model": "qwen3:1.7b" }` |
 
 ### Ollama / LM Studio / llama.cpp / vLLM
 

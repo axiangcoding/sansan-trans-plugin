@@ -149,9 +149,9 @@ def _doctor(config: Config) -> int:
     else:
         print(f"  ASR provider    {config.asr.provider} ({config.asr.base_url}, model {config.asr.model})")
 
-    from .mt import resolve_mt
+    from .mt import LLM_MIN_FREE_MIB, resolve_mt
 
-    provider, model = resolve_mt(config.mt, cuda.usable(min_free_mib=5500))
+    provider, model = resolve_mt(config.mt, cuda.usable(min_free_mib=LLM_MIN_FREE_MIB))
     if provider in ("ct2-llm", "nllb"):
         path = models.mt_model_dir(config.models_dir, model)
         present = models.is_downloaded(path)
@@ -178,14 +178,14 @@ def _doctor(config: Config) -> int:
 
 def _download(config: Config, args: argparse.Namespace) -> int:
     from . import cuda, models
-    from .mt import resolve_mt
+    from .mt import LLM_MIN_FREE_MIB, resolve_mt
 
     if config.asr.provider == "faster-whisper":
         device = cuda.resolve_device(config.asr.device)
         name = models.resolve_asr_name(args.asr_model or config.asr.model, device)
         print(f"ASR model: {name}")
         models.ensure_asr_model(config.models_dir, name)
-    provider, model = resolve_mt(config.mt, cuda.usable(min_free_mib=5500))
+    provider, model = resolve_mt(config.mt, cuda.usable(min_free_mib=LLM_MIN_FREE_MIB))
     if provider in ("ct2-llm", "nllb"):
         name = args.mt_model or model
         print(f"MT model: {name}")

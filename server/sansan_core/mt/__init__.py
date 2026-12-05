@@ -14,6 +14,10 @@ from .base import MTProvider
 __all__ = ["MTProvider", "create_mt"]
 
 NLLB_DEFAULT = "nllb-200-distilled-600M"
+# Free VRAM needed to run the LLM next to speech-to-text on the GPU. Measured
+# on an RTX 5080: Whisper large-v3-turbo (2.2 GiB) plus Qwen3-4B int8 and the
+# CUDA context take about 7.2 GiB together.
+LLM_MIN_FREE_MIB = 7500
 
 
 def resolve_mt(cfg: MtConfig, has_cuda: bool) -> tuple[str, str]:
@@ -33,7 +37,7 @@ def resolve_mt(cfg: MtConfig, has_cuda: bool) -> tuple[str, str]:
 def create_mt(cfg: MtConfig, models_dir: Path) -> MTProvider:
     from ..cuda import usable
 
-    provider, model = resolve_mt(cfg, usable(min_free_mib=5500))
+    provider, model = resolve_mt(cfg, usable(min_free_mib=LLM_MIN_FREE_MIB))
 
     if provider == "ct2-llm":
         from .ct2_llm import Ct2LlmTranslator

@@ -22,6 +22,7 @@ export const MSG = Object.freeze({
   TAB_START: 'sansan/tab-start',
   TAB_STOP: 'sansan/tab-stop',
   TAB_PING: 'sansan/tab-ping',
+  TAB_PROBE: 'sansan/tab-probe', // "does this page have a player with a video?"
   TAB_HELLO: 'sansan/tab-hello', // content script -> service worker: "what is my tab id?"
   TAB_AUDIO: 'sansan/tab-audio', // content script -> service worker: PCM16 chunk (base64)
 });

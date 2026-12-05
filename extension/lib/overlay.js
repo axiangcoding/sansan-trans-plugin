@@ -36,7 +36,9 @@ export class Overlay {
   }
 
   attach(player) {
-    if (!player || player === this.player) return;
+    // Re-create the overlay when the page dropped it (React re-renders) even
+    // though the player element itself is still the same.
+    if (!player || (player === this.player && this.attached)) return;
     this.detach();
     const root = document.createElement('div');
     root.id = 'sansan-overlay';

@@ -11,7 +11,7 @@
 ## 数据流
 
 ```
-YouTube 页面                            本地服务
+视频页面（YouTube / Twitch）             本地服务
 ┌────────────────────────────┐         ┌─────────────────────────────┐
 │ content script             │         │ sansan-core                 │
 │  ├ 字幕叠加层               │         │  ├ VAD（Silero）             │
@@ -44,9 +44,19 @@ YouTube 页面                            本地服务
 | API | `chrome.tabCapture` + `getUserMedia` | `video.captureStream()` |
 | 位置 | offscreen 文档 | 内容脚本 |
 | 优点 | 与页面结构无关 | 不需要用户手势，不会静音标签页 |
-| 限制 | 必须由用户手势触发（点图标或快捷键） | 依赖 YouTube 的视频元素 |
+| 限制 | 必须由用户手势触发（点图标或快捷键） | 依赖页面的视频元素 |
 
 「自动」模式下，tab 方式失败会改用 element 方式。tab 方式会把标签页音频交给扩展播放，所以离屏文档里同时建了两个 `AudioContext`：一个按设备采样率播放，一个重采样到 16 kHz 送去识别。
+
+### 支持的站点
+
+| 站点 | 页面 | 播放器容器 |
+|---|---|---|
+| YouTube | `/watch`、`/live/`、`/embed/` | `#movie_player` |
+| Twitch | 频道页（直播）、`/videos/<id>`（录像） | `[data-a-target="video-player"]` |
+| 自检页 | `http://127.0.0.1:18765/dev/` | `#movie_player` |
+
+Twitch 的路径不固定（`/<频道>` 就是直播），所以 service worker 先向内容脚本确认页面上有播放器和视频，没有就提示「当前页面没有正在播放的视频」。字幕层挂在播放器容器里，全屏和影院模式都会跟随。
 
 ## 本地服务内部
 

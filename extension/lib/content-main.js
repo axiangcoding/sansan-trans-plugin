@@ -26,7 +26,11 @@ const debug = (...args) => {
 };
 
 function findPlayer() {
-  return document.querySelector('#movie_player') || document.querySelector('.html5-video-player');
+  return (
+    document.querySelector('#movie_player') || // YouTube and the self-test page
+    document.querySelector('.html5-video-player') ||
+    document.querySelector('[data-a-target="video-player"]') // Twitch
+  );
 }
 
 function findVideo() {
@@ -160,6 +164,8 @@ function handleMessage(message) {
       return stopElementCapture();
     case MSG.TAB_PING:
       return { ok: true };
+    case MSG.TAB_PROBE:
+      return { ok: true, hasPlayer: Boolean(findPlayer() && findVideo()) };
     default:
       return undefined;
   }

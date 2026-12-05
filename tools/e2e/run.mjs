@@ -1,7 +1,7 @@
 // End-to-end check: load the extension into Chrome, play a bundled speech
 // sample on the self-test page, and wait for Chinese subtitles to appear.
 //
-//   node tools/e2e/run.mjs [--mode=auto|element|tab-sim] [--lang=en|ru] [--seconds=25]
+//   node tools/e2e/run.mjs [--mode=auto|element|tab-sim] [--lang=en|ru] [--seconds=25] [--shots]
 //
 // Modes
 //   auto      default capture mode; tab capture is refused without a real user
@@ -16,7 +16,8 @@
 // page.
 //
 // Requires the local service to be running (start.bat) and puppeteer-core
-// (npm install in this folder). Screenshots go to tools/e2e/shots.
+// (npm install in this folder). With --shots, screenshots of the self-test
+// page go to tools/e2e/shots.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -41,6 +42,7 @@ if (!['auto', 'element', 'tab-sim'].includes(mode)) {
   console.error(`Unknown mode '${mode}'. Use auto, element or tab-sim.`);
   process.exit(2);
 }
+const shots = args.shots === 'true';
 const lang = args.lang || 'en';
 const seconds = Number(args.seconds || 25);
 const base = args.base || 'http://127.0.0.1:18765';
@@ -132,7 +134,7 @@ async function checkOptionsPage(browser, extensionId) {
 }
 
 async function main() {
-  fs.mkdirSync(SHOTS, { recursive: true });
+  if (shots) fs.mkdirSync(SHOTS, { recursive: true });
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sansan-e2e-'));
   const extensionPath = mode === 'tab-sim' ? simulatedTabExtension() : EXTENSION;
   const browser = await puppeteer.launch({
@@ -216,11 +218,13 @@ async function main() {
         captured = true;
         const status = await send({ type: 'sansan/get-status' });
         log('status ->', JSON.stringify(status));
-        await page.screenshot({ path: path.join(SHOTS, `player-${mode}-${lang}.png`) });
-        await popup.bringToFront();
-        await sleep(500);
-        await popup.screenshot({ path: path.join(SHOTS, `popup-${mode}-${lang}.png`) });
-        await page.bringToFront();
+        if (shots) {
+          await page.screenshot({ path: path.join(SHOTS, `player-${mode}-${lang}.png`) });
+          await popup.bringToFront();
+          await sleep(500);
+          await popup.screenshot({ path: path.join(SHOTS, `popup-${mode}-${lang}.png`) });
+          await page.bringToFront();
+        }
       }
       await sleep(200);
     }
@@ -229,7 +233,7 @@ async function main() {
     if (seen.length < 2) {
       failed = true;
       log('FAIL: expected at least two subtitles');
-      await page.screenshot({ path: path.join(SHOTS, `failure-${mode}-${lang}.png`) });
+      if (shots) await page.screenshot({ path: path.join(SHOTS, `failure-${mode}-${lang}.png`) });
       log('status ->', JSON.stringify(await send({ type: 'sansan/get-status' })));
     } else {
       log('PASS');

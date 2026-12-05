@@ -17,6 +17,7 @@ const state = { mode: null, tabId: null, status: 'idle', error: '' };
 
 const YOUTUBE_HOSTS = new Set(['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com']);
 const YOUTUBE_PATHS = ['/watch', '/live/', '/embed/'];
+const TWITCH_HOSTS = new Set(['www.twitch.tv', 'twitch.tv']);
 
 function isSupportedUrl(url) {
   if (!url) return false;
@@ -25,7 +26,13 @@ function isSupportedUrl(url) {
     if (parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost') {
       return parsed.pathname.startsWith('/dev');
     }
-    return YOUTUBE_HOSTS.has(parsed.hostname) && YOUTUBE_PATHS.some((path) => parsed.pathname.startsWith(path));
+    if (YOUTUBE_HOSTS.has(parsed.hostname)) {
+      return YOUTUBE_PATHS.some((path) => parsed.pathname.startsWith(path));
+    }
+    // Twitch has no fixed video path: /<channel> is a live stream and
+    // /videos/<id> a recording, so the page itself reports whether a player
+    // is present (see TAB_PROBE).
+    return TWITCH_HOSTS.has(parsed.hostname);
   } catch {
     return false;
   }
@@ -82,11 +89,14 @@ async function start(tabId) {
   if (state.status === 'running' || state.status === 'starting') await stop();
   const tab = await chrome.tabs.get(tabId);
   if (!isSupportedUrl(tab.url)) {
+    Object.assign(state, { mode: null, tabId: null, status: 'error', error: 'unsupported_page' });
     return { ok: false, error: 'unsupported_page' };
   }
   Object.assign(state, { mode: null, tabId, status: 'starting', error: '' });
   try {
     await ensureContentScript(tabId);
+    const page = await chrome.tabs.sendMessage(tabId, { type: MSG.TAB_PROBE });
+    if (!page?.hasPlayer) throw new Error('no_video');
     const settings = await getSettings();
     const auto = settings.captureMode === 'auto';
     let mode = settings.captureMode === 'element' ? 'element' : 'tab';
