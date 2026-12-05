@@ -1,0 +1,148 @@
+/* Sansan subtitle overlay. Lives inside the video player so it follows
+   theatre mode and fullscreen automatically. */
+
+.sansan-overlay {
+  --sansan-size: 28px;
+  --sansan-bottom: 12%;
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  font-family: "YouTube Noto", Roboto, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+}
+
+.sansan-lines {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: var(--sansan-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  transition: opacity 0.35s ease;
+}
+
+.sansan-lines.is-hidden {
+  opacity: 0;
+}
+
+.sansan-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.sansan-line.is-empty {
+  display: none;
+}
+
+.sansan-line--prev {
+  opacity: 0.5;
+}
+
+.sansan-zh {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.08em 0.42em;
+  border-radius: 0.1em;
+  background: rgba(0, 0, 0, 0.74);
+  color: #fff;
+  font-size: var(--sansan-size);
+  font-weight: 500;
+  line-height: 1.32;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.sansan-line--prev .sansan-zh {
+  font-size: calc(var(--sansan-size) * 0.8);
+}
+
+.sansan-src {
+  max-width: 100%;
+  margin-bottom: 0.2em;
+  color: #fff;
+  font-size: calc(var(--sansan-size) * 0.66);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+.sansan-overlay[data-bilingual="false"] .sansan-src {
+  display: none;
+}
+
+/* Status pill, top-right of the player; collapses to a dot when nothing changes. */
+.sansan-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 70%;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.66);
+  color: #f1efe9;
+  font-size: 12px;
+  line-height: 1.4;
+  transition: opacity 0.3s ease;
+}
+
+.sansan-status.is-hidden {
+  opacity: 0;
+}
+
+.sansan-status i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b8b8b;
+}
+
+.sansan-status[data-state="connecting"] i,
+.sansan-status[data-state="listening"] i {
+  background: #f2c94c;
+}
+
+.sansan-status[data-state="connecting"] i {
+  animation: sansan-pulse 1.1s ease-in-out infinite;
+}
+
+.sansan-status[data-state="error"] i {
+  background: #ff6b5e;
+}
+
+.sansan-status.is-compact span {
+  display: none;
+}
+
+.sansan-status.is-compact {
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+@keyframes sansan-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sansan-lines,
+  .sansan-status {
+    transition: none;
+  }
+  .sansan-status[data-state="connecting"] i {
+    animation: none;
+  }
+}

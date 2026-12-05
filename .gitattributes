@@ -1,0 +1,6 @@
+# Keep line endings predictable on every platform: LF everywhere, CRLF for
+# Windows batch files (cmd.exe misreads labels in LF-only files).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.flac binary

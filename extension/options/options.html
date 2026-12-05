@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sansan</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header class="bar">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1 data-i18n="optTitle"></h1>
+      </header>
+
+      <form id="form" novalidate>
+        <section class="group">
+          <h2 data-i18n="optService"></h2>
+          <label class="field">
+            <span class="label" data-i18n="serverUrl"></span>
+            <input id="serverUrl" type="text" spellcheck="false" autocomplete="off" />
+          </label>
+          <p class="hint" id="urlHint" data-i18n="serverUrlHint"></p>
+          <div class="actions">
+            <button id="test" type="button" class="secondary" data-i18n="testConnection"></button>
+            <span class="result" id="testResult"></span>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 data-i18n="optCapture"></h2>
+          <label class="field">
+            <span class="label" data-i18n="captureMode"></span>
+            <select id="captureMode">
+              <option value="auto" data-i18n="modeAuto"></option>
+              <option value="tab" data-i18n="modeTab"></option>
+              <option value="element" data-i18n="modeElement"></option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label" data-i18n="asrModel"></span>
+            <select id="asrModel">
+              <option value="" data-i18n="asrServerDefault"></option>
+              <option value="tiny">tiny</option>
+              <option value="base">base</option>
+              <option value="small">small</option>
+              <option value="medium">medium</option>
+              <option value="large-v3-turbo">large-v3-turbo</option>
+            </select>
+          </label>
+          <p class="hint" data-i18n="asrModelHint"></p>
+        </section>
+
+        <section class="group">
+          <h2 data-i18n="optSubtitles"></h2>
+          <label class="field">
+            <span class="label" data-i18n="bottomOffset"></span>
+            <span class="range">
+              <input id="bottomOffset" type="range" min="5" max="30" step="1" />
+              <output id="bottomValue"></output>
+            </span>
+          </label>
+          <label class="check">
+            <input id="debug" type="checkbox" />
+            <span data-i18n="debug"></span>
+          </label>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="primary" data-i18n="save"></button>
+          <button id="reset" type="button" class="secondary" data-i18n="reset"></button>
+          <span class="result" id="saveResult" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local service: models, virtualenv, secrets
+server/models/
+server/config.json
+*.log
+
+# Tools
+tools/.voices/
+tools/e2e/node_modules/
+tools/e2e/shots/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

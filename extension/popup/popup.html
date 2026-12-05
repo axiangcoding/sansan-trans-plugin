@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sansan</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1 data-i18n="brand"></h1>
+      <span class="version" id="version"></span>
+    </header>
+
+    <section class="monitor" id="monitor" data-state="idle">
+      <div class="monitor-head">
+        <span class="monitor-state"><i class="dot"></i><span id="stateText"></span></span>
+        <span class="monitor-meta" id="meta"></span>
+      </div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <p class="preview" id="preview"></p>
+    </section>
+
+    <button id="toggle" class="primary" type="button"></button>
+    <p class="notice" id="notice" hidden>
+      <span id="noticeText"></span>
+      <button id="openDev" class="link" type="button" hidden data-i18n="openDevPage"></button>
+    </p>
+
+    <section class="controls">
+      <div class="row">
+        <span class="label" id="sourceLangLabel" data-i18n="sourceLang"></span>
+        <div class="seg" id="sourceLang" role="radiogroup" aria-labelledby="sourceLangLabel">
+          <button type="button" role="radio" data-value="auto" data-i18n="langAuto"></button>
+          <button type="button" role="radio" data-value="en" data-i18n="langEn"></button>
+          <button type="button" role="radio" data-value="ru" data-i18n="langRu"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label" id="bilingualLabel" data-i18n="display"></span>
+        <div class="seg" id="bilingual" role="radiogroup" aria-labelledby="bilingualLabel">
+          <button type="button" role="radio" data-value="false" data-i18n="displayZh"></button>
+          <button type="button" role="radio" data-value="true" data-i18n="displayBilingual"></button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label" id="fontSizeLabel" data-i18n="fontSize"></span>
+        <div class="seg" id="fontSize" role="radiogroup" aria-labelledby="fontSizeLabel">
+          <button type="button" role="radio" data-value="small" data-i18n="sizeSmall"></button>
+          <button type="button" role="radio" data-value="medium" data-i18n="sizeMedium"></button>
+          <button type="button" role="radio" data-value="large" data-i18n="sizeLarge"></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="service" id="service" data-state="unknown">
+        <i class="dot"></i>
+        <span id="serviceText"></span>
+      </span>
+      <button id="openOptions" class="link" type="button" data-i18n="moreSettings"></button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

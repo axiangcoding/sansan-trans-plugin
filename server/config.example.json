@@ -1,0 +1,25 @@
+{
+  "host": "127.0.0.1",
+  "port": 18765,
+
+  "asr": {
+    "provider": "faster-whisper",
+    "model": "auto",
+    "device": "auto",
+    "beam_size": 1,
+    "initial_prompt": ""
+  },
+
+  "mt": {
+    "provider": "auto",
+    "model": "auto",
+    "device": "auto"
+  },
+
+  "stream": {
+    "partial_interval": 1.5,
+    "max_segment": 8.0,
+    "min_silence": 0.55,
+    "translate_partials": "auto"
+  }
+}
