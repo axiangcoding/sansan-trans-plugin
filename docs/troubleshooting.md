@@ -35,4 +35,4 @@ python -m sansan_core transcribe ../tools/samples/sample_en.flac --lang en
 
 ## 仍然有问题
 
-在 `chrome://extensions` 打开 Sansan 的「服务 worker」控制台和出错页面的控制台，把红色报错连同本地服务窗口的日志一起反馈。
+在 `chrome://extensions` 打开 33号翻译机 的「服务 worker」控制台和出错页面的控制台，把红色报错连同本地服务窗口的日志一起反馈。

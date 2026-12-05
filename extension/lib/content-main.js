@@ -49,13 +49,13 @@ setInterval(() => {
 
 function refreshOverlayStatus() {
   if (state.connection === 'ready') {
-    overlay.setStatus('listening', text('statusListening', 'Sansan · 正在监听'));
+    overlay.setStatus('listening', text('statusListening', '33号翻译机 · 正在监听'));
   } else if (state.connection === 'error') {
-    overlay.setStatus('error', state.error || text('statusError', 'Sansan · 出错了'));
+    overlay.setStatus('error', state.error || text('statusError', '33号翻译机 · 出错了'));
   } else if (state.connection === 'closed') {
     overlay.setStatus('idle', '');
   } else {
-    overlay.setStatus('connecting', text('statusConnecting', 'Sansan · 正在连接本地服务…'));
+    overlay.setStatus('connecting', text('statusConnecting', '33号翻译机 · 正在连接本地服务…'));
   }
 }
 

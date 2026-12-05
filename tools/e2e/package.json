@@ -2,6 +2,7 @@
   "name": "sansan-e2e",
   "private": true,
   "description": "End-to-end checks for the Sansan extension (dev only)",
+  "author": "axiangcoding",
   "scripts": {
     "test": "node run.mjs --mode=auto",
     "test:element": "node run.mjs --mode=element",

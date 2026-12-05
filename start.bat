@@ -3,7 +3,7 @@ rem One-step launcher for the local service on Windows.
 rem First run: creates a Python environment, installs dependencies, downloads models.
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
-title Sansan 本地服务
+title 33号翻译机 本地服务
 cd /d "%~dp0"
 
 set "VENV_DIR=%~dp0server\.venv"

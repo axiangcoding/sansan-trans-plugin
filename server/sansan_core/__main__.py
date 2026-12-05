@@ -95,7 +95,7 @@ async def _serve(config: Config, preload: bool) -> int:
         return 1
 
     base = f"http://{config.host}:{config.port}"
-    print(f"Sansan 本地服务 v{__version__} 已启动")
+    print(f"33号翻译机 本地服务 v{__version__} 已启动")
     print(f"  WebSocket : ws://{config.host}:{config.port}/v1/stream")
     print(f"  自检页    : {base}/dev/")
     print(f"  健康检查  : {base}/health")

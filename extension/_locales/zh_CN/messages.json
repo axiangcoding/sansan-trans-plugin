@@ -1,16 +1,16 @@
 {
-  "extName": { "message": "Sansan 直播字幕" },
+  "extName": { "message": "33号翻译机" },
   "extDescription": { "message": "把 YouTube 和 Twitch 直播、视频里的英语、俄语实时翻译成中文字幕，全部在本地完成。" },
-  "actionTitle": { "message": "Sansan 直播字幕" },
+  "actionTitle": { "message": "33号翻译机" },
   "cmdToggle": { "message": "开始或停止翻译" },
 
-  "statusListening": { "message": "Sansan · 正在监听" },
-  "statusConnecting": { "message": "Sansan · 正在连接本地服务…" },
-  "statusError": { "message": "Sansan · 出错了" },
+  "statusListening": { "message": "33号翻译机 · 正在监听" },
+  "statusConnecting": { "message": "33号翻译机 · 正在连接本地服务…" },
+  "statusError": { "message": "33号翻译机 · 出错了" },
   "errNoVideo": { "message": "没有找到可捕获的视频元素" },
   "errNoAudioTrack": { "message": "视频元素没有可捕获的音轨" },
 
-  "brand": { "message": "Sansan 直播字幕" },
+  "brand": { "message": "33号翻译机" },
   "stateIdle": { "message": "未开始" },
   "stateIdleHint": { "message": "打开 YouTube 或 Twitch 的直播或视频页，点击下方按钮开始。" },
   "stateConnecting": { "message": "正在连接本地服务…" },
@@ -47,7 +47,7 @@
   "targetZh": { "message": "中文" },
   "previewWaiting": { "message": "等待说话…" },
 
-  "optTitle": { "message": "Sansan 设置" },
+  "optTitle": { "message": "33号翻译机 设置" },
   "optService": { "message": "本地服务" },
   "serverUrl": { "message": "服务地址" },
   "serverUrlHint": { "message": "只允许本机地址，音频和文字不会离开这台电脑。" },

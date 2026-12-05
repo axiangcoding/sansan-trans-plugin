@@ -1,6 +1,8 @@
-# Sansan 直播字幕
+# 33号翻译机
 
 把 YouTube 和 Twitch 直播、视频里的英语、俄语实时翻译成中文字幕。语音识别和翻译都在你自己的电脑上完成，音频和文字不会离开本机。
+
+> 英文名和代码里的名字是 Sansan（`sansan-core`、`sansan-trans-plugin`）。
 
 ![自检页上的双语字幕](docs/images/player.png)
 
@@ -8,7 +10,7 @@
 
 1. **启动本地服务**：双击 `start.bat`（macOS / Linux 运行 `./start.sh`）。首次运行会准备 Python 环境并下载模型，窗口里能看到进度。
 2. **加载扩展**：Chrome 打开 `chrome://extensions` → 右上角开启「开发者模式」→「加载已解压的扩展程序」→ 选择本仓库的 `extension` 文件夹。
-3. **开始翻译**：打开一个 YouTube 或 Twitch 的直播或视频，点工具栏里的 Sansan 图标，按「开始翻译」（或按 `Alt+Shift+S`）。
+3. **开始翻译**：打开一个 YouTube 或 Twitch 的直播或视频，点工具栏里的「33号翻译机」图标，按「开始翻译」（或按 `Alt+Shift+S`）。
 
 几秒后，播放器下方就会出现中文字幕。
 
@@ -77,6 +79,15 @@ node run.mjs --mode=auto                          # 自检页
 node site.mjs --url=https://www.twitch.tv/<频道> --quiet   # 真实站点，不截图
 ```
 
+## 二次开发
+
+项目以 MIT 许可发布，欢迎 fork 后按自己的需要扩展。常见的两个方向：
+
+- **接入更多平台**：在 `extension/manifest.json` 加域名，在 `background.js` 放行地址，在 `lib/content-main.js` 给出播放器容器，三处改完就能用。
+- **接入更多模型或服务**：在 `server/sansan_core/asr/` 或 `mt/` 里实现一个 provider 并注册，接口和示例见 [接入第三方服务](docs/providers.md)。
+
+改动前先看 [agents.md](agents.md)，它汇总了目录、命令和约束。
+
 ## 文档
 
 - [架构说明](docs/architecture.md)
@@ -95,4 +106,4 @@ node site.mjs --url=https://www.twitch.tv/<频道> --quiet   # 真实站点，�
 
 ## 许可
 
-代码以 MIT 许可发布，见 [LICENSE](LICENSE)。模型各自适用其原始许可。
+代码以 MIT 许可发布，见 [LICENSE](LICENSE)。开发者：axiangcoding。模型各自适用其原始许可。

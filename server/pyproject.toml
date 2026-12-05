@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sansan-core"
 version = "0.1.0"
 description = "Local speech-to-text and translation service for Sansan live subtitles"
+authors = [{ name = "axiangcoding" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [

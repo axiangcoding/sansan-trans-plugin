@@ -22,7 +22,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sansan 自检页</title>
+<title>33号翻译机 自检页</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; background: #0f1113; color: #e9e6df;
@@ -46,7 +46,7 @@ PAGE = """<!doctype html>
 </head>
 <body>
 <main>
-  <h1>Sansan 自检页</h1>
+  <h1>33号翻译机 自检页</h1>
   <p>播放一段内置的英语或俄语样音，用来确认「扩展 → 本地服务 → 字幕」整条链路是通的，不需要打开 YouTube。</p>
   <div id="movie_player" class="html5-video-player">
     <video class="html5-main-video" controls loop playsinline></video>
@@ -57,8 +57,8 @@ PAGE = """<!doctype html>
     <button class="ghost" id="stop">停止</button>
   </div>
   <ol>
-    <li>确认 Chrome 已加载 Sansan 扩展，并且本地服务在运行。</li>
-    <li>点击样音按钮开始播放，再点击工具栏里的 Sansan 图标，按「开始翻译」。</li>
+    <li>确认 Chrome 已加载 33号翻译机 扩展，并且本地服务在运行。</li>
+    <li>点击样音按钮开始播放，再点击工具栏里的「33号翻译机」图标，按「开始翻译」。</li>
     <li>几秒后播放器下方应出现中文字幕。</li>
   </ol>
   <div id="log"></div>
