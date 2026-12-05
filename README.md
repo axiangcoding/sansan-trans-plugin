@@ -2,6 +2,8 @@
 
 把 YouTube 和 Twitch 直播、视频里的英语、俄语实时翻译成中文字幕。语音识别和翻译都在你自己的电脑上完成，音频和文字不会离开本机。
 
+A Chrome extension that turns English and Russian YouTube and Twitch streams into Chinese subtitles in real time, with speech-to-text and translation running on your own machine.
+
 > 英文名和代码里的名字是 Sansan（`sansan-core`、`sansan-trans-plugin`）。
 
 ![自检页上的双语字幕](docs/images/player.png)
