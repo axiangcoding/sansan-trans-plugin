@@ -86,7 +86,7 @@ node site.mjs --url=https://www.twitch.tv/<频道> --quiet   # 真实站点，�
 - **接入更多平台**：在 `extension/manifest.json` 加域名，在 `background.js` 放行地址，在 `lib/content-main.js` 给出播放器容器，三处改完就能用。
 - **接入更多模型或服务**：在 `server/sansan_core/asr/` 或 `mt/` 里实现一个 provider 并注册，接口和示例见 [接入第三方服务](docs/providers.md)。
 
-改动前先看 [agents.md](agents.md)，它汇总了目录、命令和约束。
+改动前先看 [AGENTS.md](AGENTS.md)，它汇总了目录、命令和约束。
 
 ## 文档
 
@@ -95,7 +95,7 @@ node site.mjs --url=https://www.twitch.tv/<频道> --quiet   # 真实站点，�
 - [接入第三方服务 / 新增模型](docs/providers.md)
 - [排查](docs/troubleshooting.md)
 - [贡献指南](CONTRIBUTING.md)
-- [AI 代理说明](agents.md)
+- [AI 代理说明](AGENTS.md)
 
 ## 已知限制
 

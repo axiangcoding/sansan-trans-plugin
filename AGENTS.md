@@ -1,4 +1,4 @@
-# agents.md
+# AGENTS.md
 
 给在这个仓库里工作的 AI 编码代理看的说明。人类贡献者请看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

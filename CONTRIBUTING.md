@@ -1,6 +1,6 @@
 # 贡献指南
 
-AI 编码代理请先看 [agents.md](agents.md)。
+AI 编码代理请先看 [AGENTS.md](AGENTS.md)。
 
 ## 开发环境
 
