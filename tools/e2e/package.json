@@ -5,8 +5,7 @@
   "scripts": {
     "test": "node run.mjs --mode=auto",
     "test:element": "node run.mjs --mode=element",
-    "test:tab-sim": "node run.mjs --mode=tab-sim",
-    "test:youtube": "node youtube.mjs"
+    "test:tab-sim": "node run.mjs --mode=tab-sim"
   },
   "dependencies": {
     "puppeteer-core": "^26.0.0"

@@ -2,16 +2,24 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
 
-# Local service: models, virtualenv, secrets
+# Local service: models, secrets, logs
 server/models/
 server/config.json
+.env
+.env.*
 *.log
 
-# Tools
+# Tools: downloaded voices, installed packages, screenshots
 tools/.voices/
-tools/e2e/node_modules/
+node_modules/
 tools/e2e/shots/
 
 # Editors / OS
@@ -19,3 +27,4 @@ tools/e2e/shots/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini

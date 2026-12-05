@@ -12,7 +12,6 @@
 cd server && python -m pytest                      # 单元测试
 cd tools/e2e && npm install && node run.mjs        # 端到端（先启动本地服务）
 node run.mjs --mode=tab-sim                        # 离屏采集链路
-node youtube.mjs --url=https://www.youtube.com/watch?v=...   # 真实 YouTube 页面
 ```
 
 `tools/make_samples.py` 重新生成样音（需要 `piper-tts`、`soundfile`），`tools/make_icons.py` 重新生成图标（需要 `pillow`）。
